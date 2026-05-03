@@ -1,0 +1,293 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  color: #e2e8f0;
+  min-height: 100vh;
+}
+
+.app {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.header h1 {
+  font-size: 2.5rem;
+  font-weight: 800;
+  background: linear-gradient(to right, #fbbf24, #f59e0b);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.header p {
+  color: #94a3b8;
+  margin-top: 4px;
+}
+
+/* -- Bet Panel -- */
+
+.bet-panel {
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 16px;
+  padding: 24px;
+  margin-bottom: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 24px;
+}
+
+.bet-panel label {
+  font-size: 0.85rem;
+  color: #94a3b8;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.bet-panel select,
+.bet-panel input {
+  background: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  color: #e2e8f0;
+  padding: 10px 14px;
+  font-size: 1rem;
+  width: 200px;
+}
+
+.bet-panel input {
+  width: 120px;
+}
+
+.btn-race {
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  color: #0f172a;
+  border: none;
+  border-radius: 12px;
+  padding: 14px 40px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.btn-race:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(245, 158, 11, 0.3);
+}
+
+.btn-race:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-reset {
+  background: transparent;
+  border: 1px solid #475569;
+  color: #cbd5e1;
+  border-radius: 8px;
+  padding: 10px 24px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  margin-top: 16px;
+  transition: background 0.15s;
+}
+
+.btn-reset:hover {
+  background: #1e293b;
+}
+
+.horse-select {
+  display: flex;
+  flex-direction: column;
+}
+
+.amount-input {
+  display: flex;
+  flex-direction: column;
+}
+
+/* -- Race Track -- */
+
+.race-track {
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 16px;
+  padding: 24px;
+  margin-bottom: 24px;
+  overflow: hidden;
+}
+
+.race-track h2 {
+  font-size: 1.1rem;
+  color: #94a3b8;
+  margin-bottom: 16px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.lanes {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.lane {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 52px;
+}
+
+.horse-dot {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.65rem;
+  font-weight: 800;
+  color: #fff;
+  flex-shrink: 0;
+  transition: transform 0.4s ease-out;
+  position: relative;
+  z-index: 1;
+}
+
+.track-line {
+  flex: 1;
+  height: 8px;
+  background: #334155;
+  border-radius: 4px;
+  position: relative;
+  overflow: visible;
+}
+
+.track-progress {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.4s ease-out;
+}
+
+.finish-flag {
+  font-size: 1.2rem;
+  margin-left: 4px;
+}
+
+/* -- Results -- */
+
+.results {
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 16px;
+  padding: 24px;
+  animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.results h2 {
+  font-size: 1.3rem;
+  margin-bottom: 16px;
+}
+
+.verdict {
+  font-size: 1.5rem;
+  font-weight: 800;
+  text-align: center;
+  margin-bottom: 20px;
+  padding: 12px;
+  border-radius: 10px;
+}
+
+.verdict.win {
+  background: rgba(16, 185, 129, 0.15);
+  color: #34d399;
+}
+
+.verdict.lose {
+  background: rgba(239, 68, 68, 0.15);
+  color: #f87171;
+}
+
+.verdict.no-bet {
+  background: rgba(148, 163, 184, 0.15);
+  color: #94a3b8;
+}
+
+.standings {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.standing-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: #0f172a;
+}
+
+.standing-row:first-child {
+  background: rgba(251, 191, 36, 0.12);
+  border: 1px solid rgba(251, 191, 36, 0.25);
+}
+
+.standing-pos {
+  width: 28px;
+  font-weight: 700;
+  text-align: center;
+  color: #64748b;
+}
+
+.standing-row:first-child .standing-pos {
+  color: #fbbf24;
+}
+
+.standing-color {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+}
+
+.standing-name {
+  flex: 1;
+  font-weight: 600;
+}
+
+.standing-time {
+  color: #64748b;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 600px) {
+  .bet-panel {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .bet-panel select,
+  .bet-panel input {
+    width: 100%;
+  }
+}

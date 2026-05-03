@@ -1,0 +1,16 @@
+# Java
+*.class
+*.jar
+*.war
+target/
+!.mvn/wrapper/maven-wrapper.jar
+
+# Node
+node_modules/
+build/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.DS_Store
